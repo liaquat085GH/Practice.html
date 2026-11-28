@@ -1,0 +1,163 @@
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #2d3142;
+}
+
+/* ---------- Card ---------- */
+.container {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-25px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+  text-align: center;
+  color: #4a3f9f;
+  letter-spacing: 1px;
+}
+
+br { display: none; }
+
+/* ---------- Input ---------- */
+#userInput {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 1rem;
+  border: 2px solid #d9dcef;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+#userInput:hover { border-color: #a9a4e8; }
+
+#userInput:focus {
+  border-color: #667eea;
+  background: #f4f6ff;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+}
+
+/* ---------- All buttons ---------- */
+button {
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+/* Add Task */
+#btn { background: #667eea; }
+#btn:hover { background: #4f63d8; }
+#btn:active { background: #3a4cb5; }
+
+/* Erase All */
+#reset { background: #ef476f; }
+#reset:hover { background: #d9345c; }
+#reset:active { background: #b02148; }
+
+/* ---------- Message ---------- */
+#msg {
+  display: block;
+  min-height: 22px;
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d90429;
+}
+
+/* ---------- List ---------- */
+#list {
+  margin: 12px 0 0;
+  padding-left: 28px;
+}
+
+#list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  background: #f4f6ff;
+  border-left: 5px solid #667eea;
+  border-radius: 8px;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s, border-color 0.25s;
+  animation: slideIn 0.35s ease;
+}
+
+#list li::marker {
+  color: #667eea;
+  font-weight: 700;
+}
+
+#list li:hover {
+  background: #e6e9ff;
+  border-left-color: #764ba2;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+}
+
+#list li:active {
+  background: #d3d8ff;
+}
+
+#list li span {
+  flex: 1;
+  font-size: 1rem;
+  word-break: break-word;
+}
+
+/* Remove button (first button in each item) */
+#list li button:first-child { background: #ef476f; padding: 6px 12px; font-size: 0.85rem; }
+#list li button:first-child:hover { background: #d9345c; }
+#list li button:first-child:active { background: #b02148; }
+
+/* Edit button (last button in each item) */
+#list li button:last-child { background: #06a77d; padding: 6px 12px; font-size: 0.85rem; }
+#list li button:last-child:hover { background: #058c69; }
+#list li button:last-child:active { background: #046e53; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .container { padding: 20px; }
+  h1 { font-size: 1.3rem; }
+  #btn, #reset { width: 100%; margin-bottom: 8px; }
+  #list li { flex-wrap: wrap; }
+}
